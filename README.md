@@ -87,7 +87,7 @@ Connectivity was verified using hostname resolution, ICMP testing, and TCP port 
 
 The Wazuh server hostname was mapped to its WireGuard IP address on the AWS endpoint, allowing the agent to communicate using a hostname listed in the manager certificate.
 
-![WireGuard Connectivity](screenshots/01-WireGuard-Connectivity.png)
+![WireGuard Connectivity](screenshots/01-WireGuard-Connectivity.webp)
 
 ### 2. Firewall Configuration
 
@@ -103,7 +103,7 @@ Wazuh communication was restricted to the authorized AWS WireGuard peer rather t
 
 Connectivity to all three ports was verified. Port 1517 was used for the configured Wazuh 5.0 enrollment endpoint.
 
-![Firewall Configuration](screenshots/02-Wazuh-Firewall-Rules.png)
+![Firewall Configuration](screenshots/02-Wazuh-Firewall-Rules.webp)
 
 ### 3. Wazuh Agent Deployment
 
@@ -122,7 +122,7 @@ sudo systemctl start wazuh-agent
 sudo systemctl is-active wazuh-agent
 ```
 
-![Wazuh Agent Service](screenshots/03-AWS-Agent-Service.png)
+![Wazuh Agent Service](screenshots/03-AWS-Agent-Service.webp)
 
 ### 4. Centralized Endpoint Monitoring
 
@@ -136,7 +136,7 @@ The AWS Ubuntu endpoint appeared as an active monitored agent with the following
 - Connection Status: Active
 - WireGuard IP Address: 10.77.0.1
 
-![Active Wazuh Agent](screenshots/04-Wazuh-Agent-Connected.png)
+![Active Wazuh Agent](screenshots/03-Wazuh-Agent-Connected.webp)
 
 ## Security Detection Simulation
 
@@ -159,7 +159,7 @@ The authentication event was verified using Linux system logs.
 sudo journalctl -t sudo --since "5 minutes ago" --no-pager
 ```
 
-![Unauthorized Sudo Simulation](screenshots/05-Sudo-Simulation.png)
+![Unauthorized Sudo Simulation](screenshots/05-Sudo-Simulation.webp)
 
 ## Threat Detection and Investigation
 
@@ -167,7 +167,9 @@ The Wazuh agent collected the authentication event and transmitted it to the loc
 
 The resulting security finding was identified using the Wazuh Threat Hunting interface.
 
-![Security Detection](screenshots/06-Security-Detection.png)
+![Wazuh Security Events](screenshots/04-Wazuh-Security-Events.webp)
+
+![Security Detection](screenshots/06-Security-Detection.webp)
 
 ### Investigation Query
 
@@ -203,7 +205,9 @@ USER=root ;
 COMMAND=validate
 ```
 
-![Alert Investigation](screenshots/07-Alert-Investigation.png)
+![Alert Investigation - Event Details](screenshots/07-Alert-Investigation.webp)
+
+![Alert Investigation - Rule Details](screenshots/07.02-Alert-Investigation.webp)
 
 ## MITRE ATT&CK Analysis
 
@@ -220,7 +224,7 @@ Although Wazuh mapped the event to the Brute Force technique, a single failed su
 
 This demonstrates the importance of validating automated SIEM classifications against the original event, surrounding activity, and investigative context before determining the nature of a potential security incident.
 
-![MITRE ATT&CK Mapping](screenshots/08-MITRE-ATTACK-Mapping.png)
+![MITRE ATT&CK Mapping](screenshots/08-MITRE-ATTACK-Mapping.webp)
 
 ## Incident Assessment
 
