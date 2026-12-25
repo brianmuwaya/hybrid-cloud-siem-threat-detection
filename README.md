@@ -224,7 +224,7 @@ Although Wazuh mapped the event to the Brute Force technique, a single failed su
 
 This demonstrates the importance of validating automated SIEM classifications against the original event, surrounding activity, and investigative context before determining the nature of a potential security incident.
 
-![MITRE ATT&CK Mapping](screenshots/08-MITRE-ATTACK-Mapping.webp)
+![MITRE ATT&CK Mapping](screenshots/08-MITRE-ATTACK-Mapping00.webp)
 
 ## Incident Assessment
 
